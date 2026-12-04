@@ -17,11 +17,21 @@ pygame.display.set_caption("Pioneer Clicker")  # Text shown in the window's titl
 font = pygame.font.Font(None, 48)              # Default font, size 48
 clock = pygame.time.Clock()                    # Controls how fast the loop runs
 
+pygame.mixer.music.load("music.mp3")
+pygame.mixer.music.set_volume(0.3)
+pygame.mixer.music.play(-1)
+
+recorder_sound = pygame.mixer.Sound("recorder.mp3")
+recorder_sound.set_volume(0.7)
+rawr_sound = pygame.mixer.Sound("dinosaur-rawr.mp3")
+rawr_sound.set_volume(0.7)
+
 # Load Pete's picture and the Store logo (the upgrade button).
 # Pete's file is 535 x 466 pixels, too big for the window, so we shrink it.
-click_img = pygame.image.load("pete.png")
-logo_img = pygame.image.load("Store.png")
+click_img = pygame.image.load("Dino.png")
+logo_img = pygame.image.load("jurassic park.png")
 click_img = pygame.transform.scale(click_img, (300, 261))
+logo_img = pygame.transform.scale(logo_img, (240, 120))
 
 # A "rect" is a rectangle that holds the position and size of an image.
 # We use rects to know where to draw images and to detect mouse clicks.
@@ -48,10 +58,12 @@ while running:
             # Did the player click on Pete?
             # collidepoint checks if the mouse position is inside the rect.
             if click_rect.collidepoint(event.pos):
+                rawr_sound.play()
                 score = score + ppc          # Reward the player with ppc points
 
             # Did the player click on the logo AND have enough score to afford it?
             if logo_rect.collidepoint(event.pos) and score >= cost:
+                recorder_sound.play()
                 score = score - cost         # Pay the cost
                 ppc = ppc + 1                # Each click is now worth one more point
                 cost = int(cost * 1.5)       # NEW: next upgrade costs 50 percent more
